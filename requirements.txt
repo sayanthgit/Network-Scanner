@@ -1,0 +1,7 @@
+Flask
+python-nmap
+scapy
+reportlab
+Jinja2
+python-dotenv
+requests

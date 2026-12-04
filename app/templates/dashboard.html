@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VLAN Guard | Security Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <div>
+                <h2>VLAN<span>GUARD</span></h2>
+                <small>Security Assessment Platform</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active">▦ Dashboard</a>
+            <a href="#assessment" class="nav-item">⌕ Scan Assessment</a>
+            <a href="#assets" class="nav-item">▣ Asset Inventory</a>
+            <a href="#vulnerabilities" class="nav-item">⚠ Vulnerabilities</a>
+            <a href="#vlan-management" class="nav-item">▤ VLAN Management</a>
+            <a href="#reports" class="nav-item">▧ Reports</a>
+        </nav>
+
+        <div class="nav-label">SYSTEM</div>
+
+        <nav class="sidebar-nav">
+            <a href="#scan-console" class="nav-item">⌘ Live Console</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="system-indicator"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>Assessment engine ready</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div>
+                <span class="breadcrumb">Workspace /</span>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    PLATFORM ONLINE
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">VA</div>
+                    <span>Security Analyst</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading" id="dashboard">
+
+            <div>
+                <div class="eyebrow">NETWORK SECURITY OPERATIONS</div>
+
+                <h1>VLAN Security Dashboard</h1>
+
+                <p class="subtitle">
+                    Monitor network assets, assess exposure and identify
+                    potential security weaknesses.
+                </p>
+            </div>
+
+            <div class="date-display">
+                <span>ASSESSMENT PLATFORM</span>
+                <strong>VLAN Vulnerability Scanner</strong>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    Total Assets
+                    <div class="stat-icon purple">▣</div>
+                </div>
+                <h2>--</h2>
+                <p>Discovered devices</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    Open Ports
+                    <div class="stat-icon blue">⌘</div>
+                </div>
+                <h2>--</h2>
+                <p>Exposed services</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    Potential CVEs
+                    <div class="stat-icon cyan">⚠</div>
+                </div>
+                <h2>--</h2>
+                <p>Potential vulnerability matches</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    VLAN Segments
+                    <div class="stat-icon red">▤</div>
+                </div>
+                <h2>--</h2>
+                <p>Configured VLAN segments</p>
+            </div>
+
+        </section>
+
+
+        <!-- ASSESSMENT CONFIGURATION -->
+        <section class="scan-panel" id="assessment">
+
+            <div class="scan-description">
+
+                <div class="section-icon">⌕</div>
+
+                <div>
+                    <h2>Start Network Assessment</h2>
+                    <p>
+                        Configure an authorized IPv4 subnet for vulnerability
+                        assessment.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="scan-controls">
+
+                <input
+                    type="text"
+                    id="target"
+                    placeholder="Enter network range - Example: 192.168.1.0/24">
+
+                <button id="scanButton" onclick="startScan()">
+                    ▶ START ASSESSMENT
+                </button>
+
+            </div>
+
+            <small id="scanMessage">
+                Assessment engine ready. Waiting for target network.
+            </small>
+
+        </section>
+
+
+        <!-- LIVE SCANNING CONSOLE -->
+        <section class="panel" id="scan-console">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Live Assessment Console</h2>
+                    <p>Real-time output from the vulnerability assessment engine</p>
+                </div>
+
+                <span class="panel-tag" id="consoleStatus">
+                    READY
+                </span>
+
+            </div>
+
+            <div class="console-header">
+                <span>SCANNER OUTPUT</span>
+                <span>LIVE LOGS</span>
+            </div>
+
+            <pre id="scanLogs">Waiting for assessment to start...</pre>
+
+        </section>
+
+
+        <!-- ASSET AND VULNERABILITY PANELS -->
+        <section class="content-grid">
+
+            <div class="panel" id="assets">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Asset Discovery</h2>
+                        <p>Discovered network devices</p>
+                    </div>
+
+                    <span class="panel-tag">ASSETS</span>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-icon">▣</div>
+                    <h3>No Asset Data Displayed Yet</h3>
+                    <p>
+                        Discovered IP addresses, hostnames, MAC addresses
+                        and operating systems will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="panel" id="vulnerabilities">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Vulnerability Overview</h2>
+                        <p>Potential security findings</p>
+                    </div>
+
+                    <span class="panel-tag">SECURITY</span>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-icon">⚠</div>
+                    <h3>No Findings Displayed Yet</h3>
+                    <p>
+                        Potential CVE matches and their severity
+                        will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VLAN MANAGEMENT -->
+        <section class="panel" id="vlan-management">
+
+            <div class="panel-header">
+                <div>
+                    <h2>VLAN Management</h2>
+                    <p>Network segmentation overview</p>
+                </div>
+
+                <span class="panel-tag">VLAN INVENTORY</span>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">▤</div>
+                <h3>VLAN Information Not Configured</h3>
+                <p>
+                    VLAN IDs, names, associated subnets and switch mappings
+                    will appear here when VLAN discovery and configuration
+                    are implemented.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section class="panel" id="reports">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Assessment Reports</h2>
+                    <p>Security assessment documentation</p>
+                </div>
+
+                <span class="panel-tag">REPORTS</span>
+            </div>
+
+            <div class="empty-state compact">
+                <h3>No Reports Generated Yet</h3>
+                <p>Completed assessment reports will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>VLAN Guard | Version 1.0</span>
+            <span>Network Security Assessment Platform</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+let statusTimer = null;
+
+async function startScan() {
+
+    const target = document.getElementById("target").value.trim();
+    const button = document.getElementById("scanButton");
+    const message = document.getElementById("scanMessage");
+    const logs = document.getElementById("scanLogs");
+    const consoleStatus = document.getElementById("consoleStatus");
+
+    if (!target) {
+        message.textContent = "Please enter a network range.";
+        return;
+    }
+
+    clearTimeout(statusTimer);
+
+    button.disabled = true;
+    message.textContent = "Starting assessment...";
+    logs.textContent = "";
+    consoleStatus.textContent = "STARTING";
+
+    try {
+
+        const response = await fetch("/start-scan", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({target: target})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = data.message;
+            button.disabled = false;
+            consoleStatus.textContent = "READY";
+            return;
+        }
+
+        message.textContent = "Assessment started: " + data.target;
+
+        pollScanStatus();
+
+    } catch (error) {
+
+        message.textContent = "Unable to connect to the server.";
+        button.disabled = false;
+        consoleStatus.textContent = "ERROR";
+
+    }
+}
+
+
+async function pollScanStatus() {
+
+    const button = document.getElementById("scanButton");
+    const message = document.getElementById("scanMessage");
+    const logs = document.getElementById("scanLogs");
+    const consoleStatus = document.getElementById("consoleStatus");
+
+    try {
+
+        const response = await fetch("/scan-status");
+        const data = await response.json();
+
+        logs.textContent = data.logs.length
+            ? data.logs.join("\n")
+            : "Waiting for scanner output...";
+
+        logs.scrollTop = logs.scrollHeight;
+
+        message.textContent = data.message;
+
+        if (data.running) {
+
+            consoleStatus.textContent = "RUNNING";
+            statusTimer = setTimeout(pollScanStatus, 2000);
+
+        } else {
+
+            button.disabled = false;
+
+            if (data.error) {
+                consoleStatus.textContent = "FAILED";
+            } else if (data.logs.length > 0) {
+                consoleStatus.textContent = "COMPLETED";
+            } else {
+                consoleStatus.textContent = "READY";
+            }
+
+        }
+
+    } catch (error) {
+
+        message.textContent = "Unable to retrieve assessment status.";
+        consoleStatus.textContent = "CONNECTION ERROR";
+        button.disabled = false;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+
