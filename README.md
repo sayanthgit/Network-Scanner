@@ -96,42 +96,7 @@ Architecture
                        v
                  Flask Dashboard
 
-Project Structure
 
-lan-vulnerability-scanner/
-│
-├── app/
-│   ├── __init__.py
-│   ├── routes.py
-│   │
-│   ├── scanners/
-│   │   ├── __init__.py
-│   │   ├── asset_discovery.py
-│   │   ├── os_detection.py
-│   │   ├── port_scanner.py
-│   │   ├── vlan_scanner.py
-│   │   └── vulnerability_scanner.py
-│   │
-│   ├── modules/
-│   │   ├── __init__.py
-│   │   ├── scan_engine.py
-│   │   └── database.py
-│   │
-│   ├── templates/
-│   └── static/
-│
-├── config/
-│   └── vlan_config.py
-│
-├── database/
-│   └── scanner.db
-│
-├── reports/
-│
-├── run.py
-└── README.md
-
-The structure above represents the main project components. Additional files may exist in the working project.
 
 Installation
 
